@@ -1,32 +1,86 @@
 server:
-  port: 8081   # El gateway escucha en este puerto
+  port: 8081
 
 jwt:
-  secret: 6Y1x5oz5F3X2sdu7O4g6QZkA9Xq7aPpP1rj5JfBz8nQ=
+  secret: ${JWT_SECRET}
 
-# Swagger Configuration
+management:
+  server:
+    port: 8089
+  endpoints:
+    web:
+      exposure:
+        include: health
+
 springdoc:
-  api-docs:
-    path: /api-docs
   swagger-ui:
-    path: /swagger-ui.html
     enabled: true
+    path: /swagger-ui.html
+    urls:
+      - name: Auth Service
+        url: /v3/api-docs/auth
+      - name: Productos Service
+        url: /v3/api-docs/productos
+      - name: Ordenes Service
+        url: /v3/api-docs/ordenes
+      - name: Notificaciones Service
+        url: /v3/api-docs/notificaciones
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
 
 spring:
   cloud:
     gateway:
       routes:
+        # Auth Service
         - id: auth-service
-          uri: http://login-service:8082
+          uri: http://arka-load-balancer-598161603.us-east-2.elb.amazonaws.com:8082
           predicates:
             - Path=/auth/**
 
-        - id: productos-service
-          uri: http://producto-service:8083
+        - id: auth-service-docs
+          uri: http://arka-load-balancer-598161603.us-east-2.elb.amazonaws.com:8082
           predicates:
-            - Path=/productos/**
+            - Path=/v3/api-docs/auth
+          filters:
+            - RewritePath=/v3/api-docs/auth, /v3/api-docs
 
-        - id: ordenes-service
-          uri: http://compras-service:8084
+        # Productos Service
+        - id: productos-service
+          uri: http://arka-load-balancer-598161603.us-east-2.elb.amazonaws.com:8083
           predicates:
-            - Path=/orden/**
+            - Path=/api/productos/**, /api/categorias/**, /api/marcas/**, /api/reporte/**
+
+        - id: productos-service-docs
+          uri: http://arka-load-balancer-598161603.us-east-2.elb.amazonaws.com:8083
+          predicates:
+            - Path=/v3/api-docs/productos
+          filters:
+            - RewritePath=/v3/api-docs/productos, /v3/api-docs
+
+        # Ordenes Service
+        - id: ordenes-service
+          uri: http://arka-load-balancer-598161603.us-east-2.elb.amazonaws.com:8084
+          predicates:
+            - Path=/api/carritos/**, /api/clientes/**, /api/pedidos/**, /api/reportes/**, /api/health/**
+
+        - id: ordenes-service-docs
+          uri: http://arka-load-balancer-598161603.us-east-2.elb.amazonaws.com:8084
+          predicates:
+            - Path=/v3/api-docs/ordenes
+          filters:
+            - RewritePath=/v3/api-docs/ordenes, /v3/api-docs
+
+        # Notificaciones Service
+        - id: notificaciones-service
+          uri: http://arka-load-balancer-598161603.us-east-2.elb.amazonaws.com:8085
+          predicates:
+            - Path=/api/notificaciones/**
+
+        - id: notificaciones-service-docs
+          uri: http://arka-load-balancer-598161603.us-east-2.elb.amazonaws.com:8085
+          predicates:
+            - Path=/v3/api-docs/notificaciones
+          filters:
+            - RewritePath=/v3/api-docs/notificaciones, /v3/api-docs

@@ -15,8 +15,17 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeExchange(exchanges -> exchanges
-                        .pathMatchers("/auth/login", "/auth/crear","/auth/health","/api/productos/health","/api/productos").permitAll()
-                        .pathMatchers("/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        // Rutas de autenticación y health checks
+                        .pathMatchers("/auth/login", "/auth/crear", "/auth/health").permitAll()
+                        .pathMatchers("/api/productos/health", "/api/productos").permitAll()
+
+                        // Rutas de Swagger UI - CRÍTICO
+                        .pathMatchers("/swagger-ui.html", "/swagger-ui/**").permitAll()
+                        .pathMatchers("/v3/api-docs/**").permitAll()
+                        .pathMatchers("/webjars/**").permitAll()
+                        .pathMatchers("/swagger-resources/**").permitAll()
+
+                        // Todas las demás
                         .anyExchange().permitAll()
                 )
                 .httpBasic(httpBasic -> httpBasic.disable())
