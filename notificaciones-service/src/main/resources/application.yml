@@ -13,7 +13,7 @@ spring:
 
   data:
     mongodb:
-      uri: ${MONGO_URI}
+      uri: ${MONGO_URI:mongodb://localhost:27017}
       database: ${MONGO_DB:notificacionesdb}
 
   servlet:
@@ -23,6 +23,13 @@ spring:
       max-request-size: 20MB
 
 server:
-  port: 8085
+  port: ${SERVER_PORT:8085}
 
-
+# ===============================
+# Swagger/OpenAPI para WebFlux
+# ===============================
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

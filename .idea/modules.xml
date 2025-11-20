@@ -6,6 +6,7 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/login-service/arka-project.login-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/login-service/arka-project.login-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/notificaciones-service/arka-project.notificaciones-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/notificaciones-service/arka-project.notificaciones-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/producto-service/arka-project.producto-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/producto-service/arka-project.producto-service.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/producto-service/arka-project.producto-service.test.iml" filepath="$PROJECT_DIR$/.idea/modules/producto-service/arka-project.producto-service.test.iml" />
     </modules>
   </component>
 </project>
